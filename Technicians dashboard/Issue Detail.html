@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AssetCare - Issue Details</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-slate-300 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col justify-between">
+            <div>
+                <div class="p-6 border-b border-slate-800 flex items-center space-x-3">
+                    <div class="bg-sky-500 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">AC</div>
+                    <div>
+                        <h1 class="text-white font-bold text-lg leading-tight">AssetCare</h1>
+                        <p class="text-xs text-slate-400">Scan. Report. Maintain.</p>
+                    </div>
+                </div>
+
+                <div class="m-4 p-4 bg-slate-800/50 rounded-xl border border-slate-800">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-400">SMIT Technology Campus</h2>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">Every asset deserves a complete digital maintenance history.</p>
+                </div>
+
+                <nav class="px-4 py-2 space-y-1">
+                    <a href="./maindashboard.html" class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl font-medium transition-all">
+                        <i class="fa-solid fa-chart-pie w-5"></i> <span>Dashboard</span>
+                    </a>
+                    <a href="./Assets.html" class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl font-medium transition-all">
+                        <i class="fa-solid fa-boxes-stacked w-5"></i> <span>Assets</span>
+                    </a>
+                    <a href="./Issues.html" class="flex items-center space-x-3 px-4 py-3 bg-sky-600 text-white rounded-xl font-medium transition-all">
+                        <i class="fa-solid fa-triangle-exclamation w-5"></i> <span>Issues</span>
+                    </a>
+                    <a href="./Scheduled Maintenance page.html" class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl font-medium transition-all text-slate-400">
+                        <i class="fa-solid fa-calendar-check w-5"></i> <span>Scheduled Maint.</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-40 hidden md:hidden"></div>
+
+        <main class="flex-1 md:ml-64 p-4 md:p-8 transition-all duration-300">
+            
+            <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+                <div class="flex items-center space-x-3 w-full sm:w-auto">
+                    <button id="menuBtn" class="md:hidden bg-white p-2.5 rounded-xl border border-slate-200 text-slate-600">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div class="relative w-full sm:w-80 lg:w-96">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" placeholder="Search assets, codes, issues..." class="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none">
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
+                    <button class="bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-left text-[10px]"></i> <span>Back to Issues</span>
+                    </button>
+                    <button class="bg-sky-50 text-sky-700 px-4 py-2 rounded-xl text-xs font-semibold">Open Asset</button>
+                </div>
+            </header>
+
+            <section class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-600">AssetCare Workspace</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-0.5">ISS-2026-0048</h2>
+                <p class="text-sm text-slate-500 mt-1">Manage assignment, status transitions, notes, evidence, and the final maintenance outcome.</p>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm space-y-4">
+                        
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-slate-400 block">ISS-2026-0048</span>
+                                <h3 class="text-xl font-bold text-slate-900 mt-0.5">Fuel level sensor fault</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Backup Generator &bull; Server Room</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="px-2.5 py-0.5 bg-red-50 text-red-600 font-bold text-[10px] uppercase rounded-md">Critical</span>
+                                <span class="px-2.5 py-0.5 bg-sky-50 text-sky-600 font-bold text-[10px] uppercase rounded-md">Assigned</span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slate-600 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            Control panel shows erratic fuel readings which interrupts readiness checks.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-3 bg-slate-50/60 border border-slate-100 rounded-xl">
+                                <span class="text-[11px] font-bold text-slate-400 uppercase block">Reporter</span>
+                                <span class="text-sm font-semibold text-slate-800">Imran Javaid</span>
+                            </div>
+                            <div class="p-3 bg-slate-50/60 border border-slate-100 rounded-xl">
+                                <span class="text-[11px] font-bold text-slate-400 uppercase block">Contact</span>
+                                <span class="text-sm font-semibold text-slate-800">imran.admin@smit.demo</span>
+                            </div>
+                            <div class="p-3 bg-slate-50/60 border border-slate-100 rounded-xl">
+                                <span class="text-[11px] font-bold text-slate-400 uppercase block">Category</span>
+                                <span class="text-sm font-semibold text-slate-800">Electrical</span>
+                            </div>
+                            <div class="p-3 bg-slate-50/60 border border-slate-100 rounded-xl">
+                                <span class="text-[11px] font-bold text-slate-400 uppercase block">Assigned Technician</span>
+                                <span class="text-sm font-semibold text-slate-800 text-sky-600">Bilal Khan</span>
+                            </div>
+                            <div class="p-3 bg-slate-50/60 border border-slate-100 rounded-xl">
+                                <span class="text-[11px] font-bold text-slate-400 uppercase block">Created Date</span>
+                                <span class="text-sm font-semibold text-slate-800">Jul 10, 2026, 4:20 PM</span>
+                            </div>
+                            <div class="p-3 bg-slate-50/60 border border-slate-100 rounded-xl">
+                                <span class="text-[11px] font-bold text-slate-400 uppercase block">Resolution Date</span>
+                                <span class="text-sm font-semibold text-slate-400 italic">Pending</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100">
+                            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Business rules</span>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Resolved issues require at least one work note. Closed issues must be reopened before editing. Critical issues visually escalate the record and can place assets out of service.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm space-y-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Role-Based Actions</span>
+                            <h4 class="text-base font-bold text-slate-900 mt-0.5">Administrator controls</h4>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5">
+                            <button class="w-full bg-[#136371] hover:bg-[#0d4f5a] text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-user-gear"></i> <span>Assign Technician</span>
+                            </button>
+                            <button class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-triangle-exclamation"></i> <span>Change Priority</span>
+                            </button>
+                            <button class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-arrows-rotate"></i> <span>Update Status</span>
+                            </button>
+                            <button class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-pen-to-square"></i> <span>Add Internal Note</span>
+                            </button>
+                            <button class="w-full bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center space-x-2 border border-rose-100">
+                                <i class="fa-solid fa-circle-xmark"></i> <span>Close Issue</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        menuBtn.addEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+    </script>
+</body>
+</html>

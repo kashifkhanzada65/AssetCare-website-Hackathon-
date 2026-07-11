@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AssetCare - Technician Coverage</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+
+        <aside id="sidebar"
+            class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-slate-300 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col justify-between">
+            <div>
+                <div class="p-6 border-b border-slate-800 flex items-center space-x-3">
+                    <div
+                        class="bg-sky-500 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">
+                        AC</div>
+                    <div>
+                        <h1 class="text-white font-bold text-lg leading-tight">AssetCare</h1>
+                        <p class="text-xs text-slate-400">Scan. Report. Maintain.</p>
+                    </div>
+                </div>
+
+                <div class="m-4 p-4 bg-slate-800/50 rounded-xl border border-slate-800">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-400">SMIT Technology Campus</h2>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">Every asset deserves a complete digital
+                        maintenance history.</p>
+                </div>
+
+                <nav class="px-4 py-2 space-y-1">
+                    <a href="./maindashboard.html"
+                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl font-medium transition-all">
+                        <i class="fa-solid fa-chart-pie w-5"></i> <span>Dashboard</span>
+                    </a>
+                    <a href="./Assets.html"
+                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl font-medium transition-all">
+                        <i class="fa-solid fa-boxes-stacked w-5"></i> <span>Assets</span>
+                    </a>
+                    <a href="./Issues.html"
+                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl font-medium transition-all">
+                        <i class="fa-solid fa-triangle-exclamation w-5"></i> <span>Issues</span>
+                    </a>
+                    <a href="./Scheduled Maintenance page.html"
+                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl font-medium transition-all">
+                        <i class="fa-solid fa-calendar-check w-5"></i> <span>Scheduled Maint.</span>
+                    </a>
+                    <a href="./Technician Coverage page.html"
+                        class="flex items-center space-x-3 px-4 py-3 bg-sky-600 text-white rounded-xl font-medium transition-all">
+                        <i class="fa-solid fa-users-gear w-5"></i> <span>Technicians</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-40 hidden md:hidden"></div>
+
+        <main class="flex-1 md:ml-64 p-4 md:p-8 transition-all duration-300">
+
+            <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+                <div class="flex items-center space-x-3 w-full sm:w-auto">
+                    <button id="menuBtn"
+                        class="md:hidden bg-white p-2.5 rounded-xl border border-slate-200 text-slate-600">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div class="relative w-full sm:w-80 lg:w-96">
+                        <i
+                            class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" placeholder="Search assets, asset codes, issues, or issue number..."
+                            class="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none">
+                    </div>
+                </div>
+                <div class="flex items-center justify-between w-full sm:w-auto space-x-4">
+                    <div class="text-right hidden sm:block">
+                        <h4 class="text-sm font-semibold text-slate-800">SMIT Technology Campus</h4>
+                        <p class="text-xs text-slate-400">Administrator View</p>
+                    </div>
+                    <button class="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold">Admin
+                        Menu</button>
+                </div>
+            </header>
+
+            <section class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-600">AssetCare Workspace</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-0.5">Technician Coverage</h2>
+                <p class="text-sm text-slate-500 mt-1">Review technician workload, assigned issues, and due maintenance
+                    commitments.</p>
+            </section>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div
+                                class="w-10 h-10 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center font-bold text-xs">
+                                AR</div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Ahmed Raza</h3>
+                                <p class="text-xs text-slate-400">Senior Maintenance Technician</p>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2 py-0.5 bg-emerald-50 text-emerald-600 font-bold text-[9px] uppercase rounded-md">Operational</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-slate-50 p-2 rounded-xl text-center border border-slate-100">
+                            <span class="text-sm font-bold text-slate-800 block">2</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-medium">Assigned</span>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-xl text-center border border-slate-100">
+                            <span class="text-sm font-bold text-slate-800 block">0</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-medium">Due Today</span>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-xl text-center border border-slate-100">
+                            <span class="text-sm font-bold text-slate-800 block">2</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-medium">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <div
+                            class="flex items-center justify-between p-2.5 bg-slate-50/50 rounded-xl border border-slate-100 text-xs">
+                            <span class="font-bold text-slate-900">ISS-2026-0045</span>
+                            <span class="text-slate-500 truncate w-36 text-right">Hot water tap leaking</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-2.5 bg-slate-50/50 rounded-xl border border-slate-100 text-xs">
+                            <span class="font-bold text-slate-900">ISS-2026-0046</span>
+                            <span class="text-slate-500 truncate w-36 text-right">Visitor check-in software
+                                freezing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div
+                                class="w-10 h-10 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center font-bold text-xs">
+                                BK</div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Bilal Khan</h3>
+                                <p class="text-xs text-slate-400">Mechanical Technician</p>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2 py-0.5 bg-emerald-50 text-emerald-600 font-bold text-[9px] uppercase rounded-md">Operational</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-slate-50 p-2 rounded-xl text-center border border-slate-100">
+                            <span class="text-sm font-bold text-slate-800 block">2</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-medium">Assigned</span>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-xl text-center border border-slate-100">
+                            <span class="text-sm font-bold text-slate-800 block">0</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-medium">Due Today</span>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-xl text-center border border-slate-100">
+                            <span class="text-sm font-bold text-slate-800 block">1</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-medium">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <div
+                            class="flex items-center justify-between p-2.5 bg-slate-50/50 rounded-xl border border-slate-100 text-xs">
+                            <span class="font-bold text-slate-900">ISS-2026-0042</span>
+                            <span class="text-slate-500 truncate w-36 text-right">Generator fails to hold load</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-2.5 bg-slate-50/50 rounded-xl border border-slate-100 text-xs">
+                            <span class="font-bold text-slate-900">ISS-2026-0048</span>
+                            <span class="text-slate-500 truncate w-36 text-right">Fuel level sensor fault</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div
+                                class="w-10 h-10 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center font-bold text-xs">
+                                SA</div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Sara Ali</h3>
+                                <p class="text-xs text-slate-400">Electrical Technician</p>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2 py-0.5 bg-emerald-50 text-emerald-600 font-bold text-[9px] uppercase rounded-md">Operational</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-slate-50 p-2 rounded-xl text-center border border-slate-100">
+                            <span class="text-sm font-bold text-slate-800 block">2</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-medium">Assigned</span>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-xl text-center border border-slate-100">
+                            <span class="text-sm font-bold text-slate-800 block">0</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-medium">Due Today</span>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-xl text-center border border-slate-100">
+                            <span class="text-sm font-bold text-slate-800 block">1</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-medium">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <div
+                            class="flex items-center justify-between p-2.5 bg-slate-50/50 rounded-xl border border-slate-100 text-xs">
+                            <span class="font-bold text-slate-900">ISS-2026-0041</span>
+                            <span class="text-slate-500 truncate w-36 text-right">AC not cooling after 2 PM</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-2.5 bg-slate-50/50 rounded-xl border border-slate-100 text-xs">
+                            <span class="font-bold text-slate-900">ISS-2026-0044</span>
+                            <span class="text-slate-500 truncate w-36 text-right">Inverter battery sync alarms</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        menuBtn.addEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+    </script>
+</body>
+
+</html>

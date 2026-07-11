@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AssetCare - Issue Management</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom scrollbar for beautiful UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+
+        <aside id="sidebar"
+            class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-slate-300 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col justify-between">
+            <div>
+                <div class="p-6 border-b border-slate-800 flex items-center space-x-3">
+                    <div
+                        class="bg-sky-500 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">
+                        AC</div>
+                    <div>
+                        <h1 class="text-white font-bold text-lg leading-tight">AssetCare</h1>
+                        <p class="text-xs text-slate-400">Scan. Report. Maintain.</p>
+                    </div>
+                </div>
+
+                <div class="m-4 p-4 bg-slate-800/50 rounded-xl border border-slate-800">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-400">SMIT Technology Campus</h2>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">Every asset deserves a complete digital
+                        maintenance history.</p>
+                </div>
+
+                <nav class="px-4 py-2 space-y-1">
+                    <a href="./maindashboard.html"
+                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl font-medium transition-all">
+                        <i class="fa-solid fa-chart-pie w-5"></i> <span>Dashboard</span>
+                    </a>
+                    <a href="./Assets.html"
+                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl font-medium transition-all">
+                        <i class="fa-solid fa-boxes-stacked w-5"></i> <span>Assets</span>
+                    </a>
+                    <a href="./Issues.html"
+                        class="flex items-center space-x-3 px-4 py-3 bg-sky-600 text-white rounded-xl font-medium transition-all">
+                        <i class="fa-solid fa-triangle-exclamation w-5"></i> <span>Issues</span>
+                    </a>
+                    <a href="./Scheduled Maintenance page.html"
+                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white rounded-xl font-medium transition-all text-slate-400">
+                        <i class="fa-solid fa-calendar-check w-5"></i> <span>Scheduled Maint.</span>
+                    </a>
+                    <a href="./Technician Coverage page.html"
+                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white rounded-xl font-medium transition-all text-slate-400">
+                        <i class="fa-solid fa-users-gear w-5"></i> <span>Technicians</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="p-4 border-t border-slate-800 space-y-1">
+                <a href="#"
+                    class="flex items-center space-x-3 px-4 py-2 hover:text-white text-slate-400 rounded-lg text-sm">
+                    <i class="fa-solid fa-gear w-5"></i> <span>Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-40 hidden md:hidden"></div>
+
+        <main class="flex-1 md:ml-64 p-4 md:p-8 transition-all duration-300">
+
+            <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+                <div class="flex items-center space-x-3 w-full sm:w-auto">
+                    <button id="menuBtn"
+                        class="md:hidden bg-white p-2.5 rounded-xl border border-slate-200 text-slate-600">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div class="relative w-full sm:w-80 lg:w-96">
+                        <i
+                            class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" placeholder="Search assets, asset codes, issues..."
+                            class="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500">
+                    </div>
+                </div>
+                <div
+                    class="flex items-center justify-between w-full sm:w-auto space-x-4 border-t sm:border-t-0 pt-3 sm:pt-0">
+                    <div class="text-right hidden sm:block">
+                        <h4 class="text-sm font-semibold text-slate-800">SMIT Technology Campus</h4>
+                        <p class="text-xs text-slate-400">Administrator View</p>
+                    </div>
+                    <button class="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold">Admin
+                        Menu</button>
+                </div>
+            </header>
+
+            <section class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-600">AssetCare Workspace</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-0.5">Issue Management</h2>
+                <p class="text-sm text-slate-500 mt-1">Review incoming reports, assign technicians, control status
+                    transitions, and preserve service history.</p>
+            </section>
+
+            <section class="bg-white border border-slate-100 rounded-2xl p-5 md:p-6 shadow-sm mb-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+                    <div class="sm:col-span-2 lg:col-span-1">
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Search issues</label>
+                        <input type="text" placeholder="Search title, issue number..."
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Priority</label>
+                        <select
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-sky-500">
+                            <option>All</option>
+                            <option>Critical</option>
+                            <option>Medium</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Status</label>
+                        <select
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-sky-500">
+                            <option>All</option>
+                            <option>Assigned</option>
+                            <option>Reported</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Technician</label>
+                        <select
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-sky-500">
+                            <option>All</option>
+                            <option>Bilal Khan</option>
+                            <option>Unassigned</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Asset</label>
+                        <select
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-sky-500">
+                            <option>All</option>
+                            <option>Backup Generator</option>
+                            <option>IT Lab Printer 02</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Sort</label>
+                        <select
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-sky-500">
+                            <option>Newest</option>
+                            <option>Oldest</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3 mt-4 pt-4 border-t border-slate-100">
+                    <button
+                        class="bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-slate-800">Apply
+                        filters</button>
+                    <button
+                        class="bg-slate-100 text-slate-600 text-xs font-semibold px-4 py-2 rounded-lg hover:bg-slate-200">Clear</button>
+                </div>
+            </section>
+
+            <section class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Issue Board</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-0.5">12 issues visible</h3>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[950px]">
+                        <thead>
+                            <tr
+                                class="bg-slate-50 border-b border-slate-100 text-xs font-bold uppercase text-slate-500 tracking-wider">
+                                <th class="p-4 pl-6">Issue Number</th>
+                                <th class="p-4">Asset</th>
+                                <th class="p-4">Title</th>
+                                <th class="p-4">Reporter</th>
+                                <th class="p-4">Priority</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4">Assigned Technician</th>
+                                <th class="p-4">Reported Time</th>
+                                <th class="p-4">Last Updated</th>
+                                <th class="p-4 pr-6 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50/50 transition-colors">
+                                <td class="p-4 pl-6 font-semibold text-slate-900">ISS-2026-0048</td>
+                                <td class="p-4 text-slate-600 font-medium">Backup Generator</td>
+                                <td class="p-4 text-slate-700">Fuel level sensor fault</td>
+                                <td class="p-4 text-slate-600">Imran Javaid</td>
+                                <td class="p-4">
+                                    <span
+                                        class="px-2.5 py-0.5 bg-rose-50 text-rose-600 font-bold text-[11px] rounded-md uppercase">Critical</span>
+                                </td>
+                                <td class="p-4">
+                                    <span
+                                        class="px-2.5 py-0.5 bg-sky-50 text-sky-600 font-bold text-[11px] rounded-md uppercase">Assigned</span>
+                                </td>
+                                <td class="p-4 text-slate-700 font-medium">Bilal Khan</td>
+                                <td class="p-4 text-slate-500 text-xs">Jul 10, 2026, 4:20 PM</td>
+                                <td class="p-4 text-slate-500 text-xs">Jul 10</td>
+                                <td class="p-4 pr-6 text-right">
+                                    <button
+                                        class="px-3 py-1.5 border border-slate-200 text-xs font-semibold rounded-lg hover:bg-slate-50"><a href=""></a>Open</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50 transition-colors">
+                                <td class="p-4 pl-6 font-semibold text-slate-900">ISS-2026-0043</td>
+                                <td class="p-4 text-slate-600 font-medium">IT Lab Printer 02</td>
+                                <td class="p-4 text-slate-700">Printer pulling multiple sheets</td>
+                                <td class="p-4 text-slate-600">Faraz Iqbal</td>
+                                <td class="p-4">
+                                    <span
+                                        class="px-2.5 py-0.5 bg-sky-50 text-sky-600 font-bold text-[11px] rounded-md uppercase">Medium</span>
+                                </td>
+                                <td class="p-4">
+                                    <span
+                                        class="px-2.5 py-0.5 bg-amber-50 text-amber-600 font-bold text-[11px] rounded-md uppercase">Reported</span>
+                                </td>
+                                <td class="p-4 text-slate-400 italic text-xs">Unassigned</td>
+                                <td class="p-4 text-slate-500 text-xs">Jul 10, 2026, 11:10 AM</td>
+                                <td class="p-4 text-slate-500 text-xs">Jul 10</td>
+                                <td class="p-4 pr-6 text-right">
+                                    <button
+                                        class="px-3 py-1.5 border border-slate-200 text-xs font-semibold rounded-lg hover:bg-slate-50">Open</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        menuBtn.addEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+    </script>
+</body>
+
+</html>
