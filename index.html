@@ -4,518 +4,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AssetCare - Maintenance Dashboard</title>
+    <title>AssetCare - Login to Workspace</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <style>
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
-    </style>
 </head>
 
-<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+<body class="bg-slate-50 font-sans text-slate-800 antialiased min-h-screen flex items-stretch">
 
-    <div class="flex flex-col md:flex-row min-h-screen">
+    <div class="hidden lg:flex lg:w-3/5 bg-slate-900 text-white p-12 flex-col justify-between relative overflow-hidden">
+        <div
+            class="absolute right-0 bottom-0 w-32 h-full bg-slate-50 transform translate-x-16 skew-x-12 origin-bottom-right">
+        </div>
 
-        <aside id="sidebar"
-            class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-slate-300 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col justify-between">
-            <div>
-                <div class="p-6 border-b border-slate-800 flex items-center space-x-3">
-                    <div
-                        class="bg-sky-500 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">
-                        AC</div>
-                    <div>
-                        <h1 class="text-white font-bold text-lg leading-tight">AssetCare</h1>
-                        <p class="text-xs text-slate-400">Scan. Report. Maintain.</p>
-                    </div>
-                </div>
+        <div class="flex items-center space-x-3 z-10">
+            <div class="bg-sky-500 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">
+                AC</div>
+            <span class="text-xl font-bold tracking-wide">ASSETCARE</span>
+        </div>
 
-                <div class="m-4 p-4 bg-slate-800/50 rounded-xl border border-slate-800">
-                    <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-400">SMIT Technology Campus</h2>
-                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">Every asset deserves a complete digital
-                        maintenance history.</p>
-                </div>
-
-                <nav class="px-4 py-2 space-y-1">
-                    <a href="./index.html"
-                        class="flex items-center space-x-3 px-4 py-3 bg-sky-600 text-white rounded-xl font-medium transition-all">
-                        <i class="fa-solid fa-chart-pie w-5"></i> <span>Dashboard</span>
-                    </a>
-                    <a href="./Assets.html"
-                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white rounded-xl font-medium transition-all text-slate-400">
-                        <i class="fa-solid fa-boxes-stacked w-5"></i> <span>Assets</span>
-                    </a>
-                    <a href="./Issues.html"
-                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white rounded-xl font-medium transition-all text-slate-400">
-                        <i class="fa-solid fa-triangle-exclamation w-5"></i> <span>Issues</span>
-                    </a>
-                    <a href="./Scheduled Maintenance page.html"
-                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white rounded-xl font-medium transition-all text-slate-400">
-                        <i class="fa-solid fa-calendar-check w-5"></i> <span>Scheduled Maint.</span>
-                    </a>
-                    <a href="./Technician Coverage page.html"
-                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white rounded-xl font-medium transition-all text-slate-400">
-                        <i class="fa-solid fa-users-gear w-5"></i> <span>Technicians</span>
-                    </a>
-                    <a href="./Analytics & Reports page.html"
-                        class="flex items-center space-x-3 px-4 py-3 hover:bg-slate-800 hover:text-white rounded-xl font-medium transition-all text-slate-400">
-                        <i class="fa-solid fa-chart-line w-5"></i> <span>Analytics</span>
-                    </a>
-                </nav>
+        <div class="max-w-xl my-auto space-y-8 z-10">
+            <div class="space-y-4">
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-none text-sky-400">
+                    Scan. <br>Report. <br>Maintain.
+                </h1>
+                <p class="text-slate-400 text-base leading-relaxed">
+                    Every physical asset deserves a complete digital maintenance history. AssetCare helps teams move
+                    from QR access to issue reporting, technician execution, and immutable service records in one
+                    workflow.
+                </p>
             </div>
 
-            <div class="p-4 border-t border-slate-800 space-y-1">
-                <a href="./Notifications page.html"
-                    class="flex items-center space-x-3 px-4 py-2 hover:text-white text-slate-400 rounded-lg text-sm">
-                    <i class="fa-solid fa-bell w-5"></i> <span>Notifications</span>
-                </a>
-                <button id="sidebarSettingsBtn"
-                    class="w-full flex items-center space-x-3 px-4 py-2 hover:text-white text-slate-400 rounded-lg text-sm cursor-pointer text-left">
-                    <i class="fa-solid fa-gear w-5"></i> <span>Settings</span>
-                </button>
+            <div class="space-y-4 max-w-md">
+                <div class="p-4 bg-slate-800/40 border border-slate-800 rounded-xl">
+                    <h3 class="text-sm font-bold text-white mb-1">QR asset access</h3>
+                    <p class="text-xs text-slate-400">Public, mobile-first pages for reporting issues in seconds.</p>
+                </div>
+                <div class="p-4 bg-slate-800/40 border border-slate-800 rounded-xl">
+                    <h3 class="text-sm font-bold text-white mb-1">Operational visibility</h3>
+                    <p class="text-xs text-slate-400">Track issue priority, technician load, maintenance schedules, and
+                        evidence.</p>
+                </div>
+                <div class="p-4 bg-slate-800/40 border border-slate-800 rounded-xl">
+                    <h3 class="text-sm font-bold text-white mb-1">Maintenance history</h3>
+                    <p class="text-xs text-slate-400">Keep a full timeline of inspections, repairs, and service records.
+                    </p>
+                </div>
             </div>
-        </aside>
+        </div>
 
-        <div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-40 hidden md:hidden"></div>
-
-        <main class="flex-1 md:ml-64 p-4 md:p-8 transition-all duration-300">
-
-            <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-                <div class="flex items-center space-x-3 w-full sm:w-auto">
-                    <button id="menuBtn"
-                        class="md:hidden bg-white p-2.5 rounded-xl border border-slate-200 text-slate-600 focus:outline-none">
-                        <i class="fa-solid fa-bars text-lg"></i>
-                    </button>
-                    <div class="relative w-full sm:w-80 lg:w-96">
-                        <i
-                            class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                        <input type="text" placeholder="Search assets, codes, issues..."
-                            class="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all">
-                    </div>
-                </div>
-
-                <div
-                    class="flex items-center justify-between w-full sm:w-auto space-x-4 border-t sm:border-t-0 pt-3 sm:pt-0">
-                    <div class="flex items-center space-x-3">
-                        <div class="relative bg-orange-100 text-orange-600 p-2.5 rounded-xl">
-                            <i class="fa-solid fa-bell"></i>
-                            <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-                        </div>
-                        <div class="text-right">
-                            <h4 class="text-sm font-semibold text-slate-800">SMIT Technology Campus</h4>
-                            <p id="currentUserDisplay" class="text-xs text-slate-400">Administrator View</p>
-                        </div>
-                    </div>
-                    <button id="adminMenuBtn"
-                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer">
-                        Admin Menu
-                    </button>
-                </div>
-            </header>
-
-            <section id="settingsPanel"
-                class="hidden bg-white border border-slate-200 rounded-2xl p-6 mb-8 shadow-sm transition-all">
-                <div class="flex justify-between items-center border-b pb-3 mb-4">
-                    <div class="flex items-center space-x-2">
-                        <i class="fa-solid fa-sliders text-sky-600 text-lg"></i>
-                        <h3 class="text-lg font-bold text-slate-900">Workspace Settings</h3>
-                    </div>
-                    <button id="closeSettingsBtn" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i
-                            class="fa-solid fa-xmark text-lg"></i></button>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Campus Name</label>
-                        <input type="text" value="SMIT Technology Campus"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Maintenance Notification Alert
-                            Email</label>
-                        <input type="email" value="admin@assetcare.demo"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none">
-                    </div>
-                </div>
-                <div class="mt-4 flex justify-end">
-                    <button onclick="alert('Settings saved customized successfully jani! 🎉')"
-                        class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all">Save
-                        Changes</button>
-                </div>
-            </section>
-
-            <div id="dashboardStatsView">
-                <section class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-sky-600">AssetCare
-                            Workspace</span>
-                        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-0.5">Maintenance Dashboard</h2>
-                        <p class="text-sm text-slate-500 mt-1">Monitor asset health, incoming issues, technician
-                            execution, and service history across the campus.</p>
-                    </div>
-                    <button id="openRegisterModalBtn"
-                        class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm px-5 py-3 rounded-xl shadow-sm transition-all flex items-center justify-center space-x-2 cursor-pointer">
-                        <i class="fa-solid fa-plus text-xs"></i>
-                        <span>Register New Asset</span>
-                    </button>
-                </section>
-
-                <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8">
-                    <div
-                        class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <span
-                                class="inline-block px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-md">Total
-                                Assets</span>
-                            <h3 id="statTotalAssets" class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-4">...
-                            </h3>
-                        </div>
-                        <p class="text-xs text-slate-400 mt-4">Registered assets across the campus</p>
-                    </div>
-
-                    <div
-                        class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <span
-                                class="inline-block px-2.5 py-1 bg-emerald-50 text-emerald-600 text-xs font-semibold rounded-md">Operational
-                                Assets</span>
-                            <h3 id="statOperationalAssets"
-                                class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-4">...</h3>
-                        </div>
-                        <p class="text-xs text-slate-400 mt-4">Assets currently available for normal use</p>
-                    </div>
-
-                    <div
-                        class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <span
-                                class="inline-block px-2.5 py-1 bg-amber-50 text-amber-600 text-xs font-semibold rounded-md">Assets
-                                Under Maintenance</span>
-                            <h3 id="statMaintenanceAssets"
-                                class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-4">...</h3>
-                        </div>
-                        <p class="text-xs text-slate-400 mt-4">Assets under inspection or repair</p>
-                    </div>
-                </section>
-
-                <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-white border border-slate-100 rounded-2xl p-6">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Asset Health</span>
-                        <h4 class="text-base font-bold text-slate-800 mt-0.5 mb-4">Status Distribution</h4>
-                        <div id="healthChartContainer"
-                            class="p-4 bg-slate-50 rounded-xl border border-dashed border-slate-200 flex flex-col justify-center space-y-3 min-h-[12rem]">
-                        </div>
-                    </div>
-
-                    <div class="bg-white border border-slate-100 rounded-2xl p-6">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Issue Pressure</span>
-                        <h4 class="text-base font-bold text-slate-800 mt-0.5 mb-4">Priority Distribution</h4>
-                        <div id="priorityChartContainer"
-                            class="p-4 bg-slate-50 rounded-xl border border-dashed border-slate-200 flex flex-col justify-center space-y-3 min-h-[12rem]">
-                        </div>
-                    </div>
-                </section>
-            </div>
-        </main>
-    </div>
-
-    <div id="registerAssetModal"
-        class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 transition-all">
-        <div class="bg-white p-6 rounded-2xl max-w-md w-full shadow-2xl space-y-4 border border-slate-100">
-            <div class="flex justify-between items-center border-b pb-2">
-                <h3 class="text-base font-bold text-slate-900"><i
-                        class="fa-solid fa-plus text-sky-500 mr-2"></i>Register New Asset</h3>
-                <button id="closeRegisterModalBtn" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i
-                        class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form id="assetRegisterForm" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Asset Name</label>
-                    <input type="text" id="assetName" required placeholder="e.g., Generator, Air Conditioner"
-                        class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/20">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Asset Code / Serial</label>
-                    <input type="text" id="assetCode" required placeholder="e.g., SMIT-AC-04"
-                        class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/20">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Initial Status</label>
-                    <select id="assetStatus"
-                        class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none">
-                        <option value="operational">Operational</option>
-                        <option value="maintenance">Under Maintenance</option>
-                        <option value="broken">Broken</option>
-                    </select>
-                </div>
-                <div class="pt-2 flex justify-end space-x-2">
-                    <button type="button" id="cancelRegisterBtn"
-                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2 rounded-xl transition-all">Cancel</button>
-                    <button type="submit"
-                        class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all">Register
-                        Asset</button>
-                </div>
-            </form>
+        <div class="text-xs text-slate-500 z-10">
+            &copy; 2026 AssetCare Platform. All rights reserved.
         </div>
     </div>
 
-    <div id="adminMenuModal"
-        class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 transition-all">
-        <div
-            class="bg-white p-6 rounded-2xl max-w-sm w-full shadow-2xl space-y-4 border border-slate-100 transform scale-100 transition-transform">
-            <div class="flex justify-between items-center border-b pb-2">
-                <h3 class="text-base font-bold text-slate-900"><i
-                        class="fa-solid fa-bars-progress text-sky-500 mr-2"></i>Workspace Actions</h3>
-                <button id="closeModalIcon" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i
-                        class="fa-solid fa-xmark"></i></button>
+    <div
+        class="w-full lg:w-2/5 flex flex-col justify-center p-6 sm:p-12 md:p-16 bg-white shadow-2xl lg:shadow-none z-10">
+        <div class="max-w-md w-full mx-auto space-y-6">
+
+            <div>
+                <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">SMIT Technology Campus</span>
+                <h2 class="text-2xl font-bold text-slate-900 mt-1">Sign in to your workspace</h2>
+                <p class="text-sm text-slate-500 mt-1">Use the demo accounts below to experience the admin and
+                    technician flows.</p>
             </div>
 
-            <ul class="space-y-2">
-                <li>
-                    <button id="modalSettingsBtn"
-                        class="w-full flex items-center text-left py-2.5 px-3 hover:bg-slate-50 rounded-xl text-sm font-semibold text-slate-700 transition-all cursor-pointer">
-                        <i class="fa-solid fa-gear mr-3 text-sky-500 text-base"></i> Workspace Settings
-                    </button>
-                </li>
-                <li>
-                    <button onclick="alert('Campus system diagnostic matrix: OK')"
-                        class="w-full flex items-center text-left py-2.5 px-3 hover:bg-slate-50 rounded-xl text-sm font-semibold text-slate-700 transition-all cursor-pointer">
-                        <i class="fa-solid fa-microchip mr-3 text-emerald-500 text-base"></i> System Status Diagnostics
-                    </button>
-                </li>
-                <li class="border-t pt-2 mt-2">
-                    <button id="modalLogoutBtn"
-                        class="w-full flex items-center text-left py-2.5 px-3 hover:bg-red-50 rounded-xl text-sm font-bold text-red-600 transition-all cursor-pointer">
-                        <i class="fa-solid fa-right-from-bracket mr-3 text-base"></i> Log Out System
-                    </button>
-                </li>
-            </ul>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+                    <input id="loginEmail" type="email" required placeholder="name@assetcare.demo"
+                        class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <input id="loginPassword" type="password" required placeholder="Enter your password"
+                        class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all">
+                </div>
+
+                <div class="flex items-center">
+                    <input id="remember-me" type="checkbox"
+                        class="h-4 w-4 text-sky-600 focus:ring-sky-500 border-slate-300 rounded-md">
+                    <label for="remember-me" class="ml-2 block text-xs text-slate-600 font-medium">Remember me on this
+                        device</label>
+                </div>
+
+                <button type="submit" id="login"
+                    class="w-full bg-[#136371] hover:bg-[#0d4f5a] text-white font-semibold text-sm py-3 rounded-xl transition-all shadow-sm cursor-pointer">
+                    Login to AssetCare
+                </button>
+            </form>
+
+            <div class="space-y-3 pt-2">
+                <div class="p-4 bg-sky-50/60 border border-sky-100 rounded-xl space-y-1">
+                    <span class="text-[11px] font-bold text-sky-600 uppercase tracking-wide block">Administrator</span>
+                    <div class="text-xs text-slate-700 font-medium">admin@assetcare.demo</div>
+                    <div class="text-xs text-slate-400">admin123</div>
+                    <button id="btnAdminDemo" type="button"
+                        class="text-xs font-semibold text-sky-600 hover:underline pt-1 block cursor-pointer">Use admin
+                        account</button>
+                </div>
+
+                <div class="p-4 bg-amber-50/60 border border-amber-100 rounded-xl space-y-1">
+                    <span class="text-[11px] font-bold text-amber-600 uppercase tracking-wide block">Technician</span>
+                    <div class="text-xs text-slate-700 font-medium">technician@assetcare.demo</div>
+                    <div class="text-xs text-slate-400">tech123</div>
+                    <button id="btnTechDemo" type="button"
+                        class="text-xs font-semibold text-amber-600 hover:underline pt-1 block cursor-pointer">Use
+                        technician account</button>
+                </div>
+            </div>
+
         </div>
     </div>
 
     <script>
-        // === 1. SUPABASE CLIENT CONFIGURATION ===
-        const SUPABASE_URL = "https://fcihjyiuoqiffxblteta.supabase.co";
+    
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('loginEmail');
+        const passwordInput = document.getElementById('loginPassword');
+        const btnAdminDemo = document.getElementById('btnAdminDemo');
+        const btnTechDemo = document.getElementById('btnTechDemo');
+
+
+        btnAdminDemo.addEventListener('click', function (e) {
+            e.preventDefault();
+            emailInput.value = "admin@assetcare.demo";
+            passwordInput.value = "admin123";
+        });
+
+        btnTechDemo.addEventListener('click', function (e) {
+            e.preventDefault();
+            emailInput.value = "technician@assetcare.demo";
+            passwordInput.value = "tech123";
+        });
+
+     const SUPABASE_URL = "https://fcihjyiuoqiffxblteta.supabase.co";
         const SUPABASE_KEY = "sb_publishable_yec9ASuNtQNHqdKcWDee6A_MwTewdZ5";
+       
 
         let supabaseClient = null;
+
         if (typeof supabase !== 'undefined') {
             supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        } else {
+            console.error("Supabase library load nahi hui.");
         }
 
-        // === 2. SECURITY SESSION GUARD ===
-        window.addEventListener('DOMContentLoaded', () => {
-            let activeRole = localStorage.getItem('user_role');
-            if (!activeRole) {
-                localStorage.setItem('user_role', 'admin');
-                activeRole = 'admin';
-            }
-            const userDisplay = document.getElementById('currentUserDisplay');
-            if (userDisplay && activeRole) {
-                userDisplay.innerText = activeRole.charAt(0).toUpperCase() + activeRole.slice(1) + " View";
-            }
 
-            // Initializing real-time setup data
-            fetchDashboardMetrics();
-        });
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
 
-        // === 3. CORE DOM ELEMENTS ===
-        const menuBtn = document.getElementById('menuBtn');
-        const sidebar = document.getElementById('sidebar');
-        const overlay = document.getElementById('sidebarOverlay');
 
-        const adminMenuBtn = document.getElementById('adminMenuBtn');
-        const adminMenuModal = document.getElementById('adminMenuModal');
-        const closeModalIcon = document.getElementById('closeModalIcon');
-
-        const settingsPanel = document.getElementById('settingsPanel');
-        const modalSettingsBtn = document.getElementById('modalSettingsBtn');
-        const sidebarSettingsBtn = document.getElementById('sidebarSettingsBtn');
-        const closeSettingsBtn = document.getElementById('closeSettingsBtn');
-        const modalLogoutBtn = document.getElementById('modalLogoutBtn');
-
-        // New Asset Modals Elements
-        const openRegisterModalBtn = document.getElementById('openRegisterModalBtn');
-        const registerAssetModal = document.getElementById('registerAssetModal');
-        const closeRegisterModalBtn = document.getElementById('closeRegisterModalBtn');
-        const cancelRegisterBtn = document.getElementById('cancelRegisterBtn');
-        const assetRegisterForm = document.getElementById('assetRegisterForm');
-
-        // === 4. SIDEBAR RESPONSIVE TOGGLE ===
-        function toggleSidebar() {
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        }
-        menuBtn.addEventListener('click', toggleSidebar);
-        overlay.addEventListener('click', toggleSidebar);
-
-        // === 5. POP-UP MODAL VIEW ROUTGES ===
-        function openAdminModal() { adminMenuModal.classList.remove('hidden'); }
-        function closeAdminModal() { adminMenuModal.classList.add('hidden'); }
-
-        adminMenuBtn.addEventListener('click', openAdminModal);
-        closeModalIcon.addEventListener('click', closeAdminModal);
-        adminMenuModal.addEventListener('click', (e) => {
-            if (e.target === adminMenuModal) closeAdminModal();
-        });
-
-        // Register Asset Modal Toggle Actions
-        openRegisterModalBtn.addEventListener('click', () => registerAssetModal.classList.remove('hidden'));
-        const closeRegisterModal = () => registerAssetModal.classList.add('hidden');
-        closeRegisterModalBtn.addEventListener('click', closeRegisterModal);
-        cancelRegisterBtn.addEventListener('click', closeRegisterModal);
-
-        // === 6. DYNAMIC SETTINGS PANEL ROUTING ===
-        function showSettingsView() {
-            closeAdminModal();
-            settingsPanel.classList.remove('hidden');
-            settingsPanel.scrollIntoView({ behavior: 'smooth' });
-        }
-        modalSettingsBtn.addEventListener('click', showSettingsView);
-        sidebarSettingsBtn.addEventListener('click', showSettingsView);
-        closeSettingsBtn.addEventListener('click', () => settingsPanel.classList.add('hidden'));
-
-        // === 7. REAL-TIME DATA FETCHING & COMPUTATION ===
-        async function fetchDashboardMetrics() {
-            if (!supabaseClient) {
-                console.warn("Supabase is not connected. Rendering fallback mock values.");
-                renderMockData();
+            if (!supabaseClient || SUPABASE_URL === "YOUR_SUPABASE_PROJECT_URL") {
+                alert("Pehle apni Supabase URL aur Key paste karo jani!");
                 return;
             }
 
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
             try {
-                // Fetching Assets Data
-                const { data: assets, error: assetErr } = await supabaseClient.from('assets').select('*');
-                // Fetching Issues Data (if available for priority tracking)
-                const { data: issues, error: issueErr } = await supabaseClient.from('issues').select('*');
+                const { data, error } = await supabaseClient.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
 
-                if (assetErr) throw assetErr;
+                if (error) {
+                    alert("Error: " + error.message);
+                } else {
+            
+                    let userRole = data.user.user_metadata?.role || data.user.app_metadata?.role;
 
-                const total = assets.length;
-                const operational = assets.filter(a => a.status?.toLowerCase() === 'operational').length;
-                const maintenance = assets.filter(a => a.status?.toLowerCase() === 'maintenance').length;
+                    const userEmail = data.user.email;
 
-                // Updating counter targets
-                document.getElementById('statTotalAssets').innerText = total;
-                document.getElementById('statOperationalAssets').innerText = operational;
-                document.getElementById('statMaintenanceAssets').innerText = maintenance;
-
-                renderDynamicCharts(assets, issues || []);
-
-            } catch (err) {
-                console.error("Failed to query live dataset, using layout template defaults:", err);
-                renderMockData();
-            }
-        }
-
-        function renderMockData() {
-            document.getElementById('statTotalAssets').innerText = "8";
-            document.getElementById('statOperationalAssets').innerText = "4";
-            document.getElementById('statMaintenanceAssets').innerText = "2";
-
-            // Dynamic generation of UI structure components inside placeholders
-            renderDynamicCharts([
-                { status: 'operational' }, { status: 'operational' }, { status: 'operational' }, { status: 'operational' },
-                { status: 'maintenance' }, { status: 'maintenance' }, { status: 'broken' }, { status: 'broken' }
-            ], [
-                { priority: 'high' }, { priority: 'high' }, { priority: 'medium' }, { priority: 'low' }
-            ]);
-        }
-
-        function renderDynamicCharts(assets, issues) {
-            // Health Distribution Chart Processor
-            const healthContainer = document.getElementById('healthChartContainer');
-            const total = assets.length || 1;
-            const opPct = Math.round((assets.filter(a => a.status === 'operational').length / total) * 100);
-            const maintPct = Math.round((assets.filter(a => a.status === 'maintenance').length / total) * 100);
-            const brokenPct = 100 - opPct - maintPct;
-
-            healthContainer.innerHTML = `
-                <div class="space-y-2 text-xs font-semibold w-full">
-                    <div class="flex justify-between"><span>Operational (${opPct}%)</span></div>
-                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full" style="width: ${opPct}%"></div></div>
-                    <div class="flex justify-between mt-2"><span>Under Maintenance (${maintPct}%)</span></div>
-                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-amber-500 h-full" style="width: ${maintPct}%"></div></div>
-                    <div class="flex justify-between mt-2"><span>Broken (${brokenPct}%)</span></div>
-                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-red-500 h-full" style="width: ${brokenPct}%"></div></div>
-                </div>`;
-
-            // Priority Distribution Chart Processor
-            const priorityContainer = document.getElementById('priorityChartContainer');
-            const totalIssues = issues.length || 1;
-            const highCount = issues.filter(i => i.priority?.toLowerCase() === 'high').length;
-            const medCount = issues.filter(i => i.priority?.toLowerCase() === 'medium').length;
-            const lowCount = issues.filter(i => i.priority?.toLowerCase() === 'low').length;
-
-            priorityContainer.innerHTML = `
-                <div class="w-full text-xs space-y-2">
-                    <div class="flex justify-between items-center p-2 bg-white border border-slate-100 rounded-lg">
-                        <span class="font-bold text-red-600"><i class="fa-solid fa-circle text-[8px] mr-2"></i>High Priority</span>
-                        <span class="bg-slate-100 px-2 py-0.5 rounded font-bold">${highCount} Issues</span>
-                    </div>
-                    <div class="flex justify-between items-center p-2 bg-white border border-slate-100 rounded-lg">
-                        <span class="font-bold text-amber-600"><i class="fa-solid fa-circle text-[8px] mr-2"></i>Medium Priority</span>
-                        <span class="bg-slate-100 px-2 py-0.5 rounded font-bold">${medCount} Issues</span>
-                    </div>
-                    <div class="flex justify-between items-center p-2 bg-white border border-slate-100 rounded-lg">
-                        <span class="font-bold text-blue-600"><i class="fa-solid fa-circle text-[8px] mr-2"></i>Low Priority</span>
-                        <span class="bg-slate-100 px-2 py-0.5 rounded font-bold">${lowCount} Issues</span>
-                    </div>
-                </div>`;
-        }
-
-        // === 8. ASSET SUBMISSION CONTROLLER ===
-        assetRegisterForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const name = document.getElementById('assetName').value;
-            const code = document.getElementById('assetCode').value;
-            const status = document.getElementById('assetStatus').value;
-
-            if (supabaseClient) {
-                try {
-                    const { error } = await supabaseClient.from('assets').insert([{ name, code, status }]);
-                    if (error) throw error;
-                    alert('Asset successfully registered in database! 🎉');
-                } catch (err) {
-                    alert('Supabase insertion failed: ' + err.message);
+                    if (!userRole) {
+                        if (userEmail.includes('admin')) {
+                            userRole = 'admin';
+                        } else if (userEmail.includes('technician')) {
+                            userRole = 'technician';
+                        }
+                    }
+    
+                    if (userRole === 'admin') {
+                        alert("Welcome Admin! Redirecting...");
+                        window.location.href = "../Admin/index.html";
+                    } else if (userRole === 'technician') {
+                        alert("Welcome Technician! Redirecting...");
+                        window.location.href = "../Technicians dashboard/maindashboard.html";
+                    } else {
+                        alert("Login Successful! Lekin koi role match nahi hua.");
+                        window.location.href = "dashboard.html";
+                    }
                 }
-            } else {
-                alert(`Offline Simulation: Added asset successfully!\nName: ${name}\nCode: ${code}\nStatus: ${status}`);
+            } catch (err) {
+                console.error(err);
+                alert("Kuch ghalat ho gaya, console check karo!");
             }
-
-            assetRegisterForm.reset();
-            closeRegisterModal();
-            fetchDashboardMetrics(); // Refresh the values layout view component
         });
-
-        // === 9. SYSTEM LOGOUT CONTROLLER ===
-        async function executeSystemLogout() {
-            const confirmLogout = confirm("Are you sure you want to log out?");
-            if (!confirmLogout) return;
-
-            if (supabaseClient) {
-                try { await supabaseClient.auth.signOut(); }
-                catch (err) { console.error("Supabase remote signout failed:", err); }
-            }
-
-            localStorage.clear();
-            window.location.href = "../login/login.html";
-        }
-        modalLogoutBtn.addEventListener('click', executeSystemLogout);
-
-        
     </script>
 </body>
 
