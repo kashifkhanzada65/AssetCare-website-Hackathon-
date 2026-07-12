@@ -230,7 +230,9 @@
         // --- Supabase Config ---
         const SUPABASE_URL = "https://fcihjyiuoqiffxblteta.supabase.co";
         const SUPABASE_KEY = "sb_publishable_yec9ASuNtQNHqdKcWDee6A_MwTewdZ5";
-        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Fixed: Explicit library reference check to avoid JS initialization collision
+        const supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
         // --- DOM Elements ---
         const menuBtn = document.getElementById('menuBtn');
@@ -249,17 +251,18 @@
             sidebar.classList.toggle('-translate-x-full');
             overlay.classList.toggle('hidden');
         }
-        menuBtn.addEventListener('click', toggleSidebar);
-        overlay.addEventListener('click', toggleSidebar);
+        if (menuBtn) menuBtn.addEventListener('click', toggleSidebar);
+        if (overlay) overlay.addEventListener('click', toggleSidebar);
 
         // --- Modal Control ---
-        openModalBtn.addEventListener('click', () => assetModal.classList.remove('hidden'));
+        if (openModalBtn) openModalBtn.addEventListener('click', () => assetModal.classList.remove('hidden'));
         const hideModal = () => { assetModal.classList.add('hidden'); addAssetForm.reset(); };
-        closeModalBtn.addEventListener('click', hideModal);
-        cancelModalBtn.addEventListener('click', hideModal);
+        if (closeModalBtn) closeModalBtn.addEventListener('click', hideModal);
+        if (cancelModalBtn) cancelModalBtn.addEventListener('click', hideModal);
 
         // --- Fetch & Render Data ---
         async function fetchAssets() {
+            if (!supabase) return;
             const { data: assets, error } = await supabase
                 .from('assets')
                 .select('*')
@@ -270,61 +273,66 @@
                 return;
             }
 
-            assetCountText.innerText = `${assets.length} assets`;
-            assetsTableBody.innerHTML = '';
+            if (assetCountText) assetCountText.innerText = `${assets.length} assets`;
+            if (assetsTableBody) {
+                assetsTableBody.innerHTML = '';
 
-            assets.forEach(asset => {
-                const shortCode = asset.name.substring(0, 3).toUpperCase();
-                const statusClass = asset.status === 'Operational' ? 'bg-sky-100 text-sky-700' : 'bg-rose-100 text-rose-700';
-                const conditionText = asset.status === 'Operational' ? 'Good' : 'Poor';
-                const conditionClass = asset.status === 'Operational' ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600';
+                assets.forEach(asset => {
+                    const shortCode = asset.name ? asset.name.substring(0, 3).toUpperCase() : 'AST';
+                    const statusClass = asset.status === 'Operational' ? 'bg-sky-100 text-sky-700' : 'bg-rose-100 text-rose-700';
+                    const conditionText = asset.status === 'Operational' ? 'Good' : 'Poor';
+                    const conditionClass = asset.status === 'Operational' ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600';
 
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50/50 transition-colors";
-                tr.innerHTML = `
-                    <td class="p-4 pl-6">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center font-bold text-xs text-slate-500">${shortCode}</div>
-                            <div>
-                                <span class="font-semibold block text-slate-900">${asset.name}</span>
-                                <span class="text-xs text-slate-400">${asset.code}</span>
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50/50 transition-colors";
+                    tr.innerHTML = `
+                        <td class="p-4 pl-6">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center font-bold text-xs text-slate-500">${shortCode}</div>
+                                <div>
+                                    <span class="font-semibold block text-slate-900">${asset.name || ''}</span>
+                                    <span class="text-xs text-slate-400">${asset.code || ''}</span>
+                                </div>
                             </div>
-                        </div>
-                    </td>
-                    <td class="p-4 text-slate-600">General</td>
-                    <td class="p-4 text-slate-600">Main Hall</td>
-                    <td class="p-4"><span class="px-2 py-0.5 ${conditionClass} font-semibold text-xs rounded-md">${conditionText}</span></td>
-                    <td class="p-4"><span class="px-2 py-0.5 ${statusClass} font-semibold text-xs rounded-md">${asset.status}</span></td>
-                    <td class="p-4 text-slate-500 text-xs">Recently</td>
-                    <td class="p-4 text-slate-500 text-xs">Scheduled</td>
-                    <td class="p-4 font-medium text-slate-700">0</td>
-                    <td class="p-4 pr-6 text-right">
-                        <button class="px-3 py-1.5 border border-slate-200 text-xs font-semibold rounded-lg hover:bg-slate-50">Open</button>
-                    </td>
-                `;
-                assetsTableBody.appendChild(tr);
-            });
+                        </td>
+                        <td class="p-4 text-slate-600">General</td>
+                        <td class="p-4 text-slate-600">Main Hall</td>
+                        <td class="p-4"><span class="px-2 py-0.5 ${conditionClass} font-semibold text-xs rounded-md">${conditionText}</span></td>
+                        <td class="p-4"><span class="px-2 py-0.5 ${statusClass} font-semibold text-xs rounded-md">${asset.status || ''}</span></td>
+                        <td class="p-4 text-slate-500 text-xs">Recently</td>
+                        <td class="p-4 text-slate-500 text-xs">Scheduled</td>
+                        <td class="p-4 font-medium text-slate-700">0</td>
+                        <td class="p-4 pr-6 text-right">
+                            <button class="px-3 py-1.5 border border-slate-200 text-xs font-semibold rounded-lg hover:bg-slate-50">Open</button>
+                        </td>
+                    `;
+                    assetsTableBody.appendChild(tr);
+                });
+            }
         }
 
         // --- Insert Form Submission ---
-        addAssetForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
+        if (addAssetForm) {
+            addAssetForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!supabase) return;
 
-            const name = document.getElementById('assetName').value;
-            const code = document.getElementById('assetCode').value;
-            const status = document.getElementById('assetStatus').value;
+                const name = document.getElementById('assetName').value;
+                const code = document.getElementById('assetCode').value;
+                const status = document.getElementById('assetStatus').value;
 
-            const { data, error } = await supabase
-                .from('assets')
-                .insert([{ name, code, status }]);
+                const { data, error } = await supabase
+                    .from('assets')
+                    .insert([{ name, code, status }]);
 
-            if (error) {
-                alert(`Error: ${error.message}`);
-            } else {
-                hideModal();
-                fetchAssets(); // Table auto reload ho jaye gi data add hotay hi
-            }
-        });
+                if (error) {
+                    alert(`Error: ${error.message}`);
+                } else {
+                    hideModal();
+                    await fetchAssets();
+                }
+            });
+        }
 
         // Initial Data load on start
         fetchAssets();
